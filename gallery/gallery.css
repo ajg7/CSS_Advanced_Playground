@@ -460,8 +460,16 @@ a {
   }
 }
 
-.compare:has(.target:not([src])) .reveal-edge {
-  display: none;
+.compare:has(.target:not([src])) {
+  & .layer-top {
+    clip-path: none;
+    opacity: 1;
+    mix-blend-mode: normal;
+  }
+
+  & :is(.modes, [data-for], .reveal-edge) {
+    display: none;
+  }
 }
 
 .viewer {
