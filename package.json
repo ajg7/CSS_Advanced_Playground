@@ -1,0 +1,18 @@
+{
+  "name": "css-advanced-playground",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 3200 --strictPort --open /gallery/",
+    "test": "playwright test --project=labs",
+    "experiment": "playwright test --project=experiments --reporter=list",
+    "art": "node tools/score-art.js",
+    "test:tooling": "playwright test --project=tooling"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "pixelmatch": "^8.0.0",
+    "pngjs": "^7.0.0",
+    "vite": "^8.4.0"
+  }
+}
