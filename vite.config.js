@@ -2,5 +2,5 @@ import { defineConfig } from 'vite';
 
 export default defineConfig({
   root: '.',
-  server: { port: 3200 },
+  server: { port: 3200, strictPort: true },
 });
