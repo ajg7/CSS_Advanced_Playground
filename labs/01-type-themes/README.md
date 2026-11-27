@@ -96,7 +96,7 @@ Run the whole lab with `npm test -- 01`.
 **Read:** `concepts.md` §4–§6 *after* you run it. Predict first.
 
 Open `experiment/index.html` (also linked from the gallery). Four headings, each targeted
-by two competing rules: `:is()` vs a later rule, `:where()` vs an earlier plain rule, an
+by two competing rules: `:is()` vs a later rule, `:where()` vs a later plain rule, an
 unlayered rule vs a layered ID rule, and `!important` in two different layers. Before
 running anything, write in `attempts/predictions.md` the color each heading ends up and why.
 ```powershell
