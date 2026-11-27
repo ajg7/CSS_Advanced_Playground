@@ -13,7 +13,7 @@ export default defineConfig({
   use,
   webServer: {
     command: 'npx vite --port 3200 --strictPort',
-    url: 'http://localhost:3200/package.json',
+    url: 'http://localhost:3200/gallery/',
     reuseExistingServer: true,
   },
   projects: [

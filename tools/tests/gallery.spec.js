@@ -1,0 +1,66 @@
+import { test, expect } from '@playwright/test';
+import { computed } from '../helpers.js';
+
+const setRange = (page, selector, value) =>
+  page.locator(selector).evaluate((el, v) => {
+    el.value = v;
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+  }, value);
+
+test('index lists all labs with status', async ({ page }) => {
+  await page.goto('/gallery/');
+  await expect(page.locator('.lab-card')).toHaveCount(8);
+  const open = page.locator('.lab-card[data-status="open"]');
+  await expect(open).toHaveCount(1);
+  await expect(open.locator('a[href$="compare.html?lab=01"]')).toHaveCount(1);
+});
+
+test('compare shows live art and target', async ({ page, request }) => {
+  await page.goto('/gallery/compare.html?lab=01');
+  const src = await page.locator('iframe#live').evaluate((el) => el.src);
+  expect(src.endsWith('/labs/01-type-themes/art.html')).toBe(true);
+
+  const cfg = await request.get('/labs/01-type-themes/targets/targets.json');
+  const hasCfg = cfg.ok() && (cfg.headers()['content-type'] ?? '').includes('json');
+  if (!hasCfg) await expect(page.locator('.no-target')).toBeVisible();
+
+  const png = await request.get('/labs/01-type-themes/targets/badges.png');
+  const hasPng = png.status() === 200 && (png.headers()['content-type'] ?? '').includes('image/png');
+  test.skip(!hasPng, 'badges.png target not created yet');
+  const imgSrc = await page.locator('img.target').evaluate((el) => el.src);
+  expect(imgSrc.endsWith('badges.png')).toBe(true);
+});
+
+test('difference mode applies mix-blend-mode', async ({ page }) => {
+  await page.goto('/gallery/compare.html?lab=01');
+  await page.locator('[data-mode="difference"]').click();
+  expect(await computed(page, '.layer-top', 'mix-blend-mode')).toBe('difference');
+});
+
+test('onion mode opacity follows slider', async ({ page }) => {
+  await page.goto('/gallery/compare.html?lab=01');
+  await page.locator('[data-mode="onion"]').click();
+  await setRange(page, 'input#opacity', '0.3');
+  expect(await computed(page, '.layer-top', 'opacity')).toBe('0.3');
+});
+
+test('slider mode clips the top layer to the reveal value', async ({ page }) => {
+  await page.goto('/gallery/compare.html?lab=01');
+  await page.locator('[data-mode="slider"]').click();
+  await setRange(page, 'input#reveal', '25');
+  expect(await computed(page, '.layer-top', 'clip-path')).toBe('inset(0px 75% 0px 0px)');
+});
+
+test('missing target shows placeholder', async ({ page }) => {
+  await page.goto('/gallery/compare.html?lab=02');
+  await expect(page.locator('.no-target')).toBeVisible();
+});
+
+test('gallery pages have no horizontal scroll at 375px', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  for (const url of ['/gallery/', '/gallery/compare.html?lab=01']) {
+    await page.goto(url);
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(overflow, url).toBeLessThanOrEqual(0);
+  }
+});

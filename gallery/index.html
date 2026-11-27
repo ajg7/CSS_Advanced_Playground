@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSS Route</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap">
+  <link rel="stylesheet" href="./gallery.css">
+</head>
+<body class="index">
+  <header class="hero">
+    <h1>CSS Route</h1>
+    <p>Eight stops, from custom properties to a full animated scene. Open a lab to put your art next to its target.</p>
+  </header>
+  <main>
+    <ol class="route" id="route"></ol>
+  </main>
+  <template id="card">
+    <li class="lab-card">
+      <span class="stop" aria-hidden="true"></span>
+      <div class="card-body">
+        <p class="num"></p>
+        <h2 class="title"></h2>
+        <p class="topic"></p>
+        <p class="chip"></p>
+        <nav class="actions" aria-label="Lab links"></nav>
+      </div>
+    </li>
+  </template>
+  <script type="module">
+    import { labs } from './labs.js';
+
+    const route = document.getElementById('route');
+    const tpl = document.getElementById('card');
+    const link = (href, text, cls) => Object.assign(document.createElement('a'), { href, textContent: text, className: cls });
+
+    for (const lab of labs) {
+      const card = tpl.content.firstElementChild.cloneNode(true);
+      card.dataset.status = lab.status;
+      card.querySelector('.num').textContent = lab.num === '08' ? 'Final stop' : `Lab ${lab.num}`;
+      card.querySelector('.title').textContent = lab.title;
+      card.querySelector('.topic').textContent = lab.topic;
+      card.querySelector('.chip').textContent = lab.status === 'open' ? 'Open' : 'Coming soon';
+      const actions = card.querySelector('.actions');
+      if (lab.status === 'open') {
+        actions.append(
+          link(`compare.html?lab=${lab.num}`, 'Compare your art', 'primary'),
+          link(`/labs/${lab.slug}/lab.html`, 'Read the lab'),
+          link(`/labs/${lab.slug}/experiment/index.html`, 'Open the experiment'),
+        );
+      } else {
+        actions.remove();
+      }
+      route.append(card);
+    }
+  </script>
+</body>
+</html>

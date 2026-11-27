@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compare art</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap">
+  <link rel="stylesheet" href="./gallery.css">
+</head>
+<body class="compare">
+  <header class="bar">
+    <a class="back" href="./">All labs</a>
+    <h1 id="lab-title">Compare art</h1>
+    <nav class="lab-links" id="lab-links" aria-label="Lab links"></nav>
+  </header>
+
+  <main class="workbench">
+    <p class="no-target" id="no-target" hidden></p>
+
+    <section class="viewer" id="viewer">
+      <div class="controls">
+        <div class="modes" role="group" aria-label="Compare mode">
+          <button type="button" data-mode="slider" aria-pressed="true">Slider</button>
+          <button type="button" data-mode="onion" aria-pressed="false">Onion skin</button>
+          <button type="button" data-mode="difference" aria-pressed="false">Difference</button>
+        </div>
+
+        <label class="range" data-for="slider">
+          <span>Reveal</span>
+          <input type="range" id="reveal" min="0" max="100" step="1" value="50">
+        </label>
+        <label class="range" data-for="onion">
+          <span>Opacity</span>
+          <input type="range" id="opacity" min="0" max="1" step="0.01" value="0.5">
+        </label>
+
+        <label class="picker" id="target-picker" hidden>
+          <span>Target</span>
+          <select id="target"></select>
+        </label>
+        <label class="picker" id="time-picker" hidden>
+          <span>Time</span>
+          <select id="time"></select>
+        </label>
+      </div>
+
+      <div class="stage-scroll">
+        <div class="stage" id="stage">
+          <img class="target" id="target-img" alt="Target image">
+          <iframe id="live" class="layer-top" title="Your live art"></iframe>
+          <span class="reveal-edge" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <p class="hint" data-for="slider">Your art is on the left of the line, the target on the right.</p>
+      <p class="hint" data-for="onion">Your art fades over the target. Lower the opacity to see the target through it.</p>
+      <p class="hint" data-for="difference">Pixels that match turn black. Anything bright is a difference.</p>
+    </section>
+  </main>
+
+  <script type="module" src="./compare.js"></script>
+</body>
+</html>
