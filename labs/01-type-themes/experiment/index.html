@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab 1 Experiment: Who wins?</title>
+  <link rel="stylesheet" href="experiment.css">
+</head>
+<body>
+  <main>
+    <h1>Who wins?</h1>
+    <p class="intro">Each heading is targeted by competing rules in <code>experiment.css</code>.
+      Predict every heading's color in <code>attempts/predictions.md</code> before you look.</p>
+
+    <section class="card">
+      <h2 id="a">Heading A</h2>
+      <p class="matchup">A: <code>:is(#hero, .card) h2</code> vs a later <code>.card h2</code>.
+        This section has class <code>card</code>; nothing on the page has id <code>hero</code>.</p>
+    </section>
+
+    <section id="zone-b">
+      <h2 id="b">Heading B</h2>
+      <p class="matchup">B: <code>:where(#zone-b) h2</code> vs a later plain <code>h2</code>.</p>
+    </section>
+
+    <section id="zone-c">
+      <h2 id="c">Heading C</h2>
+      <p class="matchup">C: an unlayered plain <code>h2</code> vs <code>#zone-c h2</code> inside
+        <code>@layer kit</code>.</p>
+    </section>
+
+    <section id="zone-d">
+      <h2 id="d">Heading D</h2>
+      <p class="matchup">D: <code>#zone-d h2 { ... !important }</code> in <code>@layer early</code>
+        vs the same rule in <code>@layer late</code>.</p>
+    </section>
+  </main>
+</body>
+</html>

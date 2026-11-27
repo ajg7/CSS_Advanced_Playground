@@ -13,7 +13,8 @@ you know about properties applies to it:
 
 - **It cascades.** Several rules can set `--brand` on the same element. Specificity, layers
   and order pick the winner, exactly as for `color`. An inline `style="--brand: ..."` beats
-  any selector-based rule, just like an inline `color` would.
+  any selector-based rule (for normal declarations), just like an inline `color` would. A
+  selector rule marked `!important` still beats a normal inline declaration (§4).
 - **It inherits.** Unregistered custom properties always inherit. Set one on a parent and
   every descendant sees it, unless a descendant sets its own.
 - **It's scoped by where you set it.** On `:root` it's a global token. On `.panel` it's a
@@ -100,8 +101,8 @@ it (§3).
 - **`syntax`**: the type. Common ones: `"<length>"`, `"<percentage>"`,
   `"<length-percentage>"`, `"<number>"`, `"<integer>"`, `"<angle>"`, `"<time>"`,
   `"<color>"`. Combinators: `"<length>+"` (space list), `"<length>#"` (comma list),
-  `"small | large"` (keywords), `"<length> | auto"`. `"*"` means any tokens, which is the
-  same as not registering.
+  `"small | large"` (keywords), `"<length> | auto"`. `"*"` accepts any tokens, like an
+  unregistered property (though a `"*"` registration can still set `inherits: false`).
 - **`inherits`**: required. `false` means descendants **don't** see the parent's value;
   they get `initial-value`.
 - **`initial-value`**: required unless syntax is `"*"`. It must be computationally
@@ -218,8 +219,8 @@ Both take a selector list and match if any item matches:
 :where(header, footer) a:hover { ... }
 ```
 Same matches. Different weight:
-- **`:is()` takes the specificity of its most specific argument**, whichever argument
-  actually matched. `:is(#hero, .card) h2` is `(1,0,1)` even on an `h2` inside a `.card`
+- **`:is()` takes the specificity of its most specific argument**, regardless of which
+  argument actually matched. `:is(#hero, .card) h2` is `(1,0,1)` even on an `h2` inside a `.card`
   with no `#hero` anywhere.
 - **`:where()` always adds `(0,0,0)`.** `:where(#hero, .card) h2` is `(0,0,1)`, the same as
   a bare `h2`, so any later `h2` rule beats it.

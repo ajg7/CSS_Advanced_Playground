@@ -1,0 +1,43 @@
+@layer kit, early, late;
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: #fafafa;
+}
+
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+section {
+  margin-block: 16px;
+  padding: 16px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.matchup {
+  margin: 0;
+}
+
+:is(#hero, .card) h2 { color: crimson; }
+.card h2 { color: goldenrod; }
+
+:where(#zone-b) h2 { color: royalblue; }
+h2 { color: seagreen; }
+
+@layer kit {
+  #zone-c h2 { color: slategray; }
+}
+
+@layer early {
+  #zone-d h2 { color: darkorange !important; }
+}
+
+@layer late {
+  #zone-d h2 { color: orchid !important; }
+}
