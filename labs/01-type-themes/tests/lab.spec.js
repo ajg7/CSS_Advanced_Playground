@@ -87,17 +87,18 @@ test('@m1.4 vendor.css is imported into the vendor layer', async ({ page }) => {
     const sheet = [...document.styleSheets].find((s) => s.href && s.href.endsWith('/lab.css'));
     if (!sheet) return { sheet: false };
     const rules = [...sheet.cssRules];
-    const imp = rules.find((r) => r instanceof CSSImportRule && r.href.endsWith('vendor.css'));
     const stmt = rules.find((r) => r instanceof CSSLayerStatementRule);
+    const imp = rules.find((r) => r instanceof CSSImportRule && r.href.endsWith('vendor.css'));
+    const block = rules.find((r) => r instanceof CSSLayerBlockRule && r.name === 'vendor');
     return {
       sheet: true,
-      importFound: !!imp,
-      importLayer: imp ? imp.layerName : null,
+      importLayer: imp ? imp.layerName : block ? 'vendor' : null,
+      vendorInLayer: imp ? true : !!block && block.cssText.includes('#dex .card'),
       order: stmt ? [...stmt.nameList] : null,
     };
   });
   expect(info.sheet, 'lab.css should be loaded as a stylesheet').toBe(true);
-  expect(info.importFound, 'lab.css should @import vendor.css').toBe(true);
+  expect(info.vendorInLayer, 'lab.css should @import vendor.css into a layer (Vite may inline it as @layer vendor { ... })').toBe(true);
   expect(info.importLayer, 'vendor.css should be imported with layer(vendor)').toBe('vendor');
   expect(info.order, 'lab.css should start with @layer reset, vendor, theme, utilities;').toEqual(['reset', 'vendor', 'theme', 'utilities']);
 });
