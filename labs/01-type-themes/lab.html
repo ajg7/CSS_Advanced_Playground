@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab 1: Type Themes</title>
+  <link rel="stylesheet" href="lab.css">
+</head>
+<body>
+  <main id="dex">
+    <article class="card" data-type="fire">
+      <h2>Charmander</h2>
+      <span class="type-pill">Fire</span>
+      <p class="card-note">The flame on its tail shows its life force.</p>
+    </article>
+    <article class="card" data-type="water">
+      <h2>Squirtle</h2>
+      <span class="type-pill" style="--pill-color: #705898">Water</span>
+      <p class="card-note">This pill sets its own color. It should win.</p>
+    </article>
+    <article class="card" data-type="grass">
+      <h2>Bulbasaur</h2>
+      <span class="type-pill">Grass</span>
+      <p class="card-note u-muted">A muted note. The utility should beat the theme.</p>
+    </article>
+    <article class="card" data-type="electric">
+      <h2>Pikachu</h2>
+      <span class="type-pill">Electric</span>
+      <p class="card-note">Stores electricity in its cheeks.</p>
+    </article>
+    <article class="card">
+      <h2>Unknown</h2>
+      <span class="type-pill">???</span>
+      <p class="card-note">No type data yet. Falls back to Normal.</p>
+    </article>
+    <article class="card" data-type="missingno" style="--type-color: 12px">
+      <h2>MissingNo.</h2>
+      <span class="type-pill">12px</span>
+      <p class="card-note">Its type color is corrupt. Should fall back to Normal.</p>
+    </article>
+  </main>
+</body>
+</html>
