@@ -80,14 +80,15 @@ The test finds the running transition and checks that the property being transit
 ## Milestone 1.4: Cascade layers
 **Read:** `concepts.md` §4–§5
 
-Bring `vendor.css` in with `@import ... layer(vendor)`. Declare the order
-`reset, vendor, theme, utilities`. Put your theme in `theme` so it beats vendor's ID
+Bring `vendor.css` in with `@import url("vendor.css") layer(vendor)`, so it lives in the layer
+named `vendor`. Declare the order with `@layer reset, vendor, theme, utilities;`. Put your theme in `theme` so it beats vendor's ID
 selectors, and add a `.u-muted` utility (`color: #6B6B6B`) in `utilities` so it beats
 your theme's note color. Every other `.card-note` uses its card's type color.
 ```powershell
 npm test -- 01 --grep @m1.4
 ```
-**Rule for this lab: no `!important` in `lab.css`.** A test reads the file and checks.
+**Rule for this lab: no `!important` in `lab.css`.** A test reads the file and checks (it also checks for the `@layer` statement).
+Other tests check that `vendor.css` is imported into the `vendor` layer and that the layer order matches.
 The test also checks the card's padding is `24px`, which proves `vendor.css` actually loaded.
 
 Run the whole lab with `npm test -- 01`.
@@ -110,6 +111,11 @@ It prints each heading's winning color. Write what actually happened next to eac
 Draw four type badges in a row in `art.css`, built from **one shared rule**; each badge
 sets only its color variable. `art.html` gives you `main#stage` (480×160) and four
 `div.badge` elements with `data-type` fire, water, grass and electric. No text, just shapes.
+
+Specs: each badge is a 96px circle with an 8px border in a darker shade of its type color,
+evenly spaced across the 480×160 stage, with a soft highlight and a thin inner ring. Derive
+the shades with `color-mix()` (previewed here, covered properly in Lab 2) or with translucent
+black/white overlays; either passes.
 
 Open the compare view at `/gallery/compare.html?lab=01` (with `npm run dev` running) to put
 your live art next to the target with slider, onion-skin and difference modes. Then score it:

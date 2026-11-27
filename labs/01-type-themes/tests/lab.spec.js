@@ -18,6 +18,9 @@ test.beforeEach(async ({ page }) => {
 });
 
 async function hoverAndFinishLift(page, selector) {
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send('Animation.enable');
+  await cdp.send('Animation.setPlaybackRate', { playbackRate: 0 });
   await page.locator(`${selector} h2`).hover();
   return page.locator(selector).evaluate(async (el) => {
     const anim = el.getAnimations().find((a) => a.transitionProperty === '--lift');
@@ -77,6 +80,26 @@ test('@m1.3 --lift does not inherit', async ({ page }) => {
 test('@m1.4 vendor styles are layered in', async ({ page }) => {
   expect(await computed(page, card('fire'), 'padding-top'), 'vendor.css should be loaded (24px padding)').toBe('24px');
   expect(await computed(page, `${card('fire')} h2`, 'color'), 'theme should beat vendor h2 color').toBe(TYPES.fire);
+});
+
+test('@m1.4 vendor.css is imported into the vendor layer', async ({ page }) => {
+  const info = await page.evaluate(() => {
+    const sheet = [...document.styleSheets].find((s) => s.href && s.href.endsWith('/lab.css'));
+    if (!sheet) return { sheet: false };
+    const rules = [...sheet.cssRules];
+    const imp = rules.find((r) => r instanceof CSSImportRule && r.href.endsWith('vendor.css'));
+    const stmt = rules.find((r) => r instanceof CSSLayerStatementRule);
+    return {
+      sheet: true,
+      importFound: !!imp,
+      importLayer: imp ? imp.layerName : null,
+      order: stmt ? [...stmt.nameList] : null,
+    };
+  });
+  expect(info.sheet, 'lab.css should be loaded as a stylesheet').toBe(true);
+  expect(info.importFound, 'lab.css should @import vendor.css').toBe(true);
+  expect(info.importLayer, 'vendor.css should be imported with layer(vendor)').toBe('vendor');
+  expect(info.order, 'lab.css should start with @layer reset, vendor, theme, utilities;').toEqual(['reset', 'vendor', 'theme', 'utilities']);
 });
 
 test('@m1.4 utilities beat theme', async ({ page }) => {

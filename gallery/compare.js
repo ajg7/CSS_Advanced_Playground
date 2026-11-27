@@ -108,7 +108,7 @@ async function init() {
   $('#lab-title').textContent = `${lab.num === '08' ? 'Capstone' : `Lab ${lab.num}`}: ${lab.title}`;
   const links = $('#lab-links');
   links.append(
-    Object.assign(document.createElement('a'), { href: `/labs/${lab.slug}/lab.html`, textContent: 'Read the lab' }),
+    Object.assign(document.createElement('a'), { href: `/labs/${lab.slug}/lab.html`, textContent: 'Open the lab page' }),
     Object.assign(document.createElement('a'), { href: `/labs/${lab.slug}/experiment/index.html`, textContent: 'Open the experiment' }),
   );
 

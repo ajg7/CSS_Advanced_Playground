@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import { PNG } from 'pngjs';
 import pixelmatch from 'pixelmatch';
@@ -32,7 +33,15 @@ const pct = (n) => `${Number((n * 100).toFixed(1))}%`;
 async function main(argv) {
   const update = argv.includes('--update');
   const labArg = argv.find((a) => !a.startsWith('--'));
-  if (!labArg) throw new Error('usage: node tools/score-art.js <lab> [--update]');
+  if (!labArg) throw new Error('usage: node tools/score-art.js <lab> [--update] [--force]');
+
+  if (update && !argv.includes('--force')) {
+    const branch = execFileSync('git', ['rev-parse', '--abbrev-ref', 'HEAD'], { encoding: 'utf8' }).trim();
+    if (branch === 'main') {
+      console.error('Refusing --update on main: targets are rendered on the solutions branch (use --force to override).');
+      return 1;
+    }
+  }
 
   const { dir, slug } = resolveLab(labArg);
   const { width, height, passAt, targets } = loadTargets(dir);

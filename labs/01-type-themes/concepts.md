@@ -253,8 +253,8 @@ theme is active:
 :root[data-theme="dark"] { --surface: #111318; --text: #e6e6ea; }
 body { background: var(--surface); color: var(--text); }
 ```
-A theme toggle only flips `data-theme` on `<html>`. Nothing re-renders, no classes get
-generated. For simple pairs, `light-dark(#fff, #111318)` does the same in one value, keyed
+A theme toggle only flips `data-theme` on `<html>`. Flipping it generates no new CSS and
+needs no JS re-render; the browser recalculates styles and repaints, usually without layout. For simple pairs, `light-dark(#fff, #111318)` does the same in one value, keyed
 off `color-scheme`. In Astro, `<style define:vars={{ accent }}>` turns frontmatter values
 into custom properties on the component, which is the bridge from data to CSS. Register a
 token with `@property` when you want to animate it (a theme cross-fade) or need bad values

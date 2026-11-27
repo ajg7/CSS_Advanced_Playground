@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { scoreImages, loadTargets } from '../score-art.js';
 import { resolveLab } from '../lab-path.js';
@@ -51,4 +52,13 @@ test('loadTargets applies defaults', () => {
   expect(t.passAt).toBe(0.97);
   expect(t.targets[0].time).toBeNull();
   expect(t.width).toBe(800);
+});
+
+test('--update refuses to run on main', () => {
+  const branch = execFileSync('git', ['rev-parse', '--abbrev-ref', 'HEAD'], { encoding: 'utf8' }).trim();
+  test.skip(branch !== 'main', 'only meaningful on main');
+  const cli = fileURLToPath(new URL('../score-art.js', import.meta.url));
+  const r = spawnSync(process.execPath, [cli, '01', '--update'], { encoding: 'utf8' });
+  expect(r.status).toBe(1);
+  expect(r.stderr).toContain('targets are rendered on the solutions branch');
 });
